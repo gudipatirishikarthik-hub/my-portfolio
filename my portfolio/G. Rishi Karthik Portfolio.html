@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>G. Rishi Karthik | Computer Science Student & Aspiring Software Developer</title>
+  <meta name="claude:search" content="Personal developer portfolio website for a computer science student. Sections cover about, technical skills, education, projects and contact. Dark theme with indigo and sky gradients." />
+  <meta name="description" content="Portfolio of G. Rishi Karthik, a second-year B.Tech Computer Science student at Mohan Babu University." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+/* ===== DESIGN TOKENS (change colours/fonts here) ===== */
+:root {
+  --bg: #0a0f1c;
+  --bg-alt: #0e1424;
+  --surface: #141b2e;
+  --border: #243049;
+  --text: #e9edf7;
+  --muted: #9aa6c3;
+  --accent: #7c8cff;      /* indigo */
+  --accent-2: #4fd1e8;    /* sky */
+  --radius: 14px;
+  --font-head: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+}
+
+/* ===== BASE ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.15; margin: 0; }
+p { margin: 0 0 1rem; color: var(--muted); max-width: 65ch; }
+a { color: inherit; text-decoration: none; }
+code { background: var(--surface); padding: 2px 6px; border-radius: 6px; font-size: .9em; color: var(--accent-2); }
+:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 6px; }
+
+.container { width: min(1120px, 92%); margin-inline: auto; }
+.narrow { width: min(760px, 92%); }
+.section { padding: 96px 0; }
+.section.alt { background: var(--bg-alt); }
+.section h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin-bottom: 1.5rem; }
+.lead { font-size: 1.2rem; color: var(--text); }
+.section-note { margin-top: -0.75rem; margin-bottom: 2rem; }
+
+/* ===== NAVIGATION ===== */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(10, 15, 28, .8);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.logo { font-family: var(--font-head); font-weight: 700; font-size: 1.15rem; }
+.nav-links { display: flex; gap: 28px; }
+.nav-links a { color: var(--muted); font-size: .95rem; transition: color .2s; }
+.nav-links a:hover, .nav-links a.active { color: var(--text); }
+.nav-links a.active { box-shadow: 0 2px 0 var(--accent); }
+.nav-toggle {
+  display: none; background: none; color: var(--text);
+  border: 1px solid var(--border); border-radius: 8px;
+  padding: 6px 14px; font: inherit; cursor: pointer;
+}
+
+/* ===== HERO ===== */
+.hero {
+  padding: 110px 0 90px;
+  background:
+    radial-gradient(600px 360px at 85% 10%, rgba(124, 140, 255, .22), transparent 70%),
+    radial-gradient(480px 300px at 5% 90%, rgba(79, 209, 232, .12), transparent 70%);
+}
+.hero-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: center; }
+.hero-hello { color: var(--accent-2); font-weight: 600; margin-bottom: .5rem; }
+.hero h1 {
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  letter-spacing: -.02em;
+  background: linear-gradient(120deg, #fff 30%, var(--accent) 75%, var(--accent-2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-sub { font-size: 1.2rem; margin: 1.5rem 0 2rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+/* Single page-load entrance (the one orchestrated moment) */
+.hero-text > *, .profile-card { animation: rise .7s both; }
+.hero-text > :nth-child(2) { animation-delay: .08s; }
+.hero-text > :nth-child(3) { animation-delay: .16s; }
+.hero-text > :nth-child(4) { animation-delay: .24s; }
+.profile-card { animation-delay: .3s; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-block; padding: 13px 26px; border-radius: 999px;
+  font-weight: 600; font-size: .98rem; border: 1px solid transparent;
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+.btn-primary { background: linear-gradient(120deg, var(--accent), #6a7bff); color: #0a0f1c; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(124, 140, 255, .35); }
+.btn-ghost { border-color: var(--border); color: var(--text); }
+.btn-ghost:hover { border-color: var(--accent-2); background: rgba(79, 209, 232, .08); }
+
+/* ===== PROFILE CARD ===== */
+.profile-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 20px; padding: 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+}
+.avatar {
+  width: 72px; height: 72px; border-radius: 18px; display: grid; place-items: center;
+  font-family: var(--font-head); font-weight: 700; font-size: 1.3rem; color: #0a0f1c;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  margin-bottom: 22px;
+}
+.profile-card dl { margin: 0; display: grid; gap: 14px; }
+.profile-card dt { font-size: .85rem; color: var(--muted); }
+.profile-card dd { margin: 0; font-weight: 500; }
+
+/* ===== CHIPS ===== */
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 1.25rem 0 0; }
+.chips li {
+  padding: 6px 14px; font-size: .9rem; color: var(--text);
+  background: rgba(124, 140, 255, .1); border: 1px solid rgba(124, 140, 255, .28);
+  border-radius: 999px;
+}
+
+/* ===== CARDS & GRID ===== */
+.grid { display: grid; gap: 24px; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px;
+  transition: transform .25s, border-color .25s;
+}
+.card:hover { transform: translateY(-4px); border-color: var(--accent); }
+.card h3 { font-size: 1.3rem; margin-bottom: .6rem; }
+.card p { font-size: .98rem; }
+
+/* ===== EDUCATION ===== */
+.edu { display: flex; gap: 22px; align-items: flex-start; }
+.edu-mark { flex: none; width: 6px; align-self: stretch; border-radius: 6px; background: linear-gradient(var(--accent), var(--accent-2)); }
+.edu-uni { color: var(--text); font-weight: 500; margin-bottom: .25rem; }
+.edu p:last-child { margin: 0; }
+
+/* ===== PROJECTS ===== */
+.project { display: flex; flex-direction: column; }
+.project-tag {
+  align-self: flex-start; margin-bottom: 18px; padding: 4px 12px;
+  font-size: .8rem; font-weight: 600; color: var(--accent-2);
+  border: 1px solid rgba(79, 209, 232, .4); border-radius: 6px;
+}
+.project .chips { margin: auto 0 1.25rem; padding-top: .5rem; }
+.project-link { font-weight: 600; color: var(--accent); }
+.project-link:hover { color: var(--accent-2); }
+
+/* ===== CONTACT ===== */
+.contact-list { display: grid; gap: 14px; margin-top: 1.75rem; }
+.contact-item {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  padding: 20px 24px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  transition: border-color .25s, transform .25s;
+}
+.contact-item:hover { border-color: var(--accent); transform: translateX(4px); }
+.contact-item span { color: var(--muted); font-size: .9rem; }
+.contact-item strong { font-weight: 500; overflow-wrap: anywhere; }
+
+/* ===== FOOTER ===== */
+.footer { border-top: 1px solid var(--border); padding: 28px 0; }
+.footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.footer p { margin: 0; font-size: .92rem; }
+.footer a { color: var(--muted); font-size: .92rem; }
+.footer a:hover { color: var(--text); }
+
+/* ===== SCROLL REVEAL (cards only, subtle) ===== */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s, transform .6s, border-color .25s; }
+.reveal.visible { opacity: 1; transform: none; }
+.reveal.visible:hover { transform: translateY(-4px); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .section { padding: 72px 0; }
+}
+@media (max-width: 680px) {
+  .grid-3 { grid-template-columns: 1fr; }
+  .nav-toggle { display: block; }
+  .nav-links {
+    display: none; position: absolute; top: 64px; left: 0; right: 0;
+    flex-direction: column; gap: 0; background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { padding: 16px 4%; border-top: 1px solid var(--border); }
+  .nav-links a.active { box-shadow: none; color: var(--accent-2); }
+  .hero { padding: 72px 0 64px; }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+</style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">Rishi Karthik</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">Menu</button>
+      <nav id="navLinks" class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="hero-hello">Hi, I'm</p>
+          <h1>G. Rishi Karthik</h1>
+          <p class="hero-sub">
+            A second-year Computer Science student who enjoys solving problems and
+            building software, with a growing interest in web development and AI.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">Explore My Work</a>
+            <a href="#contact" class="btn btn-ghost">Contact Me</a>
+          </div>
+        </div>
+
+        <aside class="profile-card" aria-label="Quick facts">
+          <div class="avatar" aria-hidden="true">GRK</div>
+          <dl>
+            <div><dt>Degree</dt><dd>B.Tech, Computer Science and Engineering</dd></div>
+            <div><dt>University</dt><dd>Mohan Babu University</dd></div>
+            <div><dt>Year</dt><dd>2nd Year</dd></div>
+            <div><dt>Languages</dt><dd>Java, Python, C</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="container narrow">
+        <h2>About me</h2>
+        <p class="lead">
+          I'm a B.Tech student at Mohan Babu University, studying Computer Science and Engineering.
+          I like understanding how things work, then turning that understanding into working software.
+        </p>
+        <p>
+          My goal is to become a skilled software developer and build innovative technology solutions.
+          Right now I'm strengthening my fundamentals in data structures, algorithms and databases,
+          while practising web development and exploring artificial intelligence.
+        </p>
+        <ul class="chips" aria-label="Interests">
+          <li>Software Development</li>
+          <li>Web Development</li>
+          <li>Artificial Intelligence</li>
+          <li>Problem Solving</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section alt">
+      <div class="container">
+        <h2>Technical skills</h2>
+        <div class="grid grid-3 reveal-group">
+          <article class="card reveal">
+            <h3>Programming languages</h3>
+            <p>The languages I use for coursework and practice.</p>
+            <ul class="chips"><li>Java</li><li>Python</li><li>C</li></ul>
+          </article>
+          <article class="card reveal">
+            <h3>Computer science core</h3>
+            <p>The foundations behind efficient, well-structured software.</p>
+            <ul class="chips"><li>Data Structures and Algorithms</li><li>DBMS</li><li>SQL</li></ul>
+          </article>
+          <article class="card reveal">
+            <h3>Web development</h3>
+            <p>The building blocks for creating pages and interfaces.</p>
+            <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="section">
+      <div class="container narrow">
+        <h2>Education</h2>
+        <article class="card edu reveal">
+          <div class="edu-mark" aria-hidden="true"></div>
+          <div>
+            <h3>B.Tech in Computer Science and Engineering</h3>
+            <p class="edu-uni">Mohan Babu University</p>
+            <p>Currently in 2nd year.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS (cards are generated from the list in script.js) -->
+    <section id="projects" class="section alt">
+      <div class="container">
+        <h2>Projects</h2>
+        <p class="section-note">Sample project descriptions. Edit them in <code>script.js</code> to match your work.</p>
+        <div class="grid grid-3" id="projectGrid"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="container narrow">
+        <h2>Contact</h2>
+        <p class="lead">Open to learning opportunities, internships and conversations about software and AI.</p>
+        <div class="contact-list">
+          <a class="contact-item" href="mailto:gudipatirishikarthik@gmail.com">
+            <span>Email</span><strong>gudipatirishikarthik@gmail.com</strong>
+          </a>
+          <a class="contact-item" href="https://www.linkedin.com/in/gudipati-rishikarthik-03873b384/" target="_blank" rel="noopener noreferrer">
+            <span>LinkedIn</span><strong>Gudipati Rishi Karthik</strong>
+          </a>
+          <a class="contact-item" href="https://github.com/gudipatirishikarthik-hub" target="_blank" rel="noopener noreferrer">
+            <span>GitHub</span><strong>gudipatirishikarthik-hub</strong>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> G. Rishi Karthik. All rights reserved.</p>
+      <a href="#home">Back to top</a>
+    </div>
+  </footer>
+
+  <script>
+/* ==========================================================
+   1. YOUR PROJECTS  (edit this list to change the project cards)
+   - title: project name
+   - description: 1-2 sentences about what it does
+   - tags: technologies you used
+   - link: where to view it (replace with the project's GitHub repo URL)
+   ========================================================== */
+const projects = [
+  {
+    title: "Student Management System",
+    description:
+      "Sample description: a system to add, view, update and delete student records. Edit this text to describe what you built.",
+    tags: ["Java", "SQL", "DBMS"],
+    link: "https://github.com/gudipatirishikarthik-hub",
+  },
+  {
+    title: "Library Book Usage Analysis System",
+    description:
+      "Sample description: analyses how library books are borrowed to find usage patterns. Edit this text to match your project.",
+    tags: ["Python", "SQL"],
+    link: "https://github.com/gudipatirishikarthik-hub",
+  },
+  {
+    title: "Rock Paper Scissors Game",
+    description:
+      "Sample description: a simple game where the player competes against the computer. Edit this text to match your project.",
+    tags: ["Python"],
+    link: "https://github.com/gudipatirishikarthik-hub",
+  },
+];
+
+/* ==========================================================
+   2. BUILD PROJECT CARDS
+   ========================================================== */
+const grid = document.getElementById("projectGrid");
+
+projects.forEach((p) => {
+  const card = document.createElement("article");
+  card.className = "card project reveal";
+  card.innerHTML = `
+    <span class="project-tag">Project</span>
+    <h3>${p.title}</h3>
+    <p>${p.description}</p>
+    <ul class="chips">${p.tags.map((t) => `<li>${t}</li>`).join("")}</ul>
+    <a class="project-link" href="${p.link}" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+  `;
+  grid.appendChild(card);
+});
+
+/* ==========================================================
+   3. MOBILE MENU
+   ========================================================== */
+const toggle = document.getElementById("navToggle");
+const links = document.getElementById("navLinks");
+
+toggle.addEventListener("click", () => {
+  const open = links.classList.toggle("open");
+  toggle.setAttribute("aria-expanded", open);
+});
+// Close the menu after tapping a link
+links.querySelectorAll("a").forEach((a) =>
+  a.addEventListener("click", () => {
+    links.classList.remove("open");
+    toggle.setAttribute("aria-expanded", false);
+  })
+);
+
+/* ==========================================================
+   4. HIGHLIGHT THE CURRENT SECTION IN THE NAV
+   ========================================================== */
+const navAnchors = document.querySelectorAll(".nav-links a");
+const sectionObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        navAnchors.forEach((a) =>
+          a.classList.toggle("active", a.getAttribute("href") === `#${entry.target.id}`)
+        );
+      }
+    });
+  },
+  { rootMargin: "-45% 0px -50% 0px" }
+);
+document.querySelectorAll("main section[id]").forEach((s) => sectionObserver.observe(s));
+
+/* ==========================================================
+   5. SUBTLE REVEAL FOR CARDS
+   ========================================================== */
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.15 }
+);
+document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+/* ==========================================================
+   6. FOOTER YEAR
+   ========================================================== */
+document.getElementById("year").textContent = new Date().getFullYear();
+
+</script>
+</body>
+</html>
